@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jhandu Bomb v7.0 - No Login 🔥</title>
+  <meta name="description" content="Doston ko free mein roast karo. No login needed.">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white min-h-screen p-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <h1 class="text-5xl font-bold text-red-500 mb-2">Jhandu Bomb v7.0 💣</h1>
+    <p class="text-gray-400 mb-8">No Login | No Bakwaas | Sirf Roast</p>
+    
+    <input id="naam" placeholder="Dost ka naam daal be" 
+           class="w-full p-4 bg-gray-900 rounded-lg mb-4 text-xl text-center">
+    
+    <button onclick="roastKaro()" 
+            class="w-full bg-red-700 hover:bg-red-600 p-4 rounded-lg font-bold text-xl">
+      🔥 ROAST KARO 🔥
+    </button>
+    
+    <div id="result" class="mt-8 p-6 bg-gray-900 rounded-lg text-2xl min-h-[100px] flex items-center justify-center">
+      Naam daal aur button daba...
+    </div>
+    
+    <button onclick="copyKaro()" 
+            class="mt-4 bg-gray-700 p-2 rounded text-sm">
+      📋 Copy Karke Dost Ko Bhej
+    </button>
+    
+    <h2 class="text-2xl mt-12 mb-4">😂 Recent Roasts</h2>
+    <div id="history" class="text-left"></div>
+  </div>
+
+<script>
+const roasts = [
+  "Bhai tu toh WiFi ka signal hai - 1 bar dikhta hai, 10 bar nahi 😂",
+  "Tere jokes sunkar YouTube ne 'Skip Ad' ka button bana diya",
+  "Tu insaan kam, 404 Error zyada hai - milta hi nahi",
+  "Tujhe dekh ke Google bhi bolta 'Did you mean: problem?'",
+  "Tu woh update hai jisko sab 'Remind me later' kar dete hain",
+  "Teri DP dekh ke phone ka Face Unlock bhi fail ho jata hai",
+  "Bhai tu toh Free Fire ka bot hai - bina dimaag ke ghumta rehta",
+  "Tujhe banane ke baad upar wale ne Ctrl+Z maar diya hoga"
+];
+
+let historyList = [];
+
+function roastKaro() {
+  const naam = document.getElementById('naam').value.trim();
+  if(!naam) return alert("Naam daal pehle jhandu");
+  
+  const roast = roasts[Math.floor(Math.random() * roasts.length)];
+  const fullRoast = `${naam}, ${roast}`;
+  
+  document.getElementById('result').innerText = fullRoast;
+  
+  // History mein daal de - local browser mein save
+  historyList.unshift(fullRoast);
+  if(historyList.length > 5) historyList.pop();
+  localStorage.setItem('roastHistory', JSON.stringify(historyList));
+  showHistory();
+}
+
+function copyKaro() {
+  const text = document.getElementById('result').innerText;
+  if(text.includes("Naam daal")) return alert("Pehle roast toh kar");
+  navigator.clipboard.writeText(text);
+  alert("Copy ho gaya! Ab WhatsApp pe chipka de 😂");
+}
+
+function showHistory() {
+  const saved = localStorage.getItem('roastHistory');
+  if(saved) historyList = JSON.parse(saved);
+  
+  let html = "";
+  historyList.forEach(r => {
+    html += `<div class="bg-gray-800 p-3 rounded mt-2">${r}</div>`;
+  });
+  document.getElementById('history').innerHTML = html || "Abhi tak koi roast nahi hua";
+}
+
+showHistory(); // Page load pe history dikha de
+</script>
+</body>
+</html>
